@@ -1,0 +1,7 @@
+{
+  "name": "Tiago Barbearia",
+  "description": "Estilo clássico, atendimento moderno. Agendamentos inteligentes e gestão para o Tiago Barbearia.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
