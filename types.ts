@@ -3,7 +3,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  phone?: string; // Added phone field
+  phone?: string;
   avatar?: string;
 }
 
@@ -29,12 +29,15 @@ export interface Appointment {
   customerId: string;
   customerName: string;
   customerEmail: string;
-  customerPhone: string; // Added customer phone
+  customerPhone: string;
   barberId: string;
   serviceId: string;
   date: string; // ISO string
   time: string; // "HH:mm"
   status: 'scheduled' | 'completed' | 'cancelled';
+  // Added 'cancelled' to the union type
+  confirmationStatus: 'pending' | 'confirmed' | 'none' | 'cancelled'; // New field for the notification logic
+  isNotified: boolean; // Flag to check if 5min reminder was "sent"
 }
 
 export interface Stats {

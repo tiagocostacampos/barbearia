@@ -49,7 +49,7 @@ export const SERVICES: Service[] = [
     id: 's1',
     name: 'Corte Tiago Style',
     price: 60,
-    duration: 45,
+    duration: 30, // Reduzido para testar flexibilidade
     description: 'Corte personalizado com acabamento premium.',
   },
   {
@@ -63,20 +63,25 @@ export const SERVICES: Service[] = [
     id: 's3',
     name: 'Combo Completo',
     price: 95,
-    duration: 75,
+    duration: 60, // Ocupará 4 blocos de 15min
     description: 'Corte e barba com direito a uma bebida gelada.',
   },
   {
     id: 's4',
     name: 'Sobrancelha',
     price: 20,
-    duration: 15,
+    duration: 15, // Bloco único de 15min
     description: 'Design e limpeza na navalha.',
   }
 ];
 
-export const BUSINESS_HOURS = [
-  '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', 
-  '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', 
-  '16:00', '16:30', '17:00', '17:30', '18:00', '18:30'
-];
+// Gerar horários dinamicamente a cada 15 min de 09:00 às 19:00
+export const BUSINESS_HOURS = (() => {
+  const times = [];
+  for (let hour = 9; hour < 19; hour++) {
+    for (let min of ['00', '15', '30', '45']) {
+      times.push(`${hour.toString().padStart(2, '0')}:${min}`);
+    }
+  }
+  return times;
+})();
